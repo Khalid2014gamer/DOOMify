@@ -122,7 +122,7 @@ void DoomifyAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce:
         for (int i = 0; i < samples; ++i)
         {
             const float dry = data[i];
-            float x = highPass[ch].processSample(dry);
+            float x = highPass[ch].processSample(0, dry);
 
             // Saturation / amp-like clipping.
             const float driven = std::tanh(x * driveAmount) / std::tanh(driveAmount);
@@ -167,7 +167,7 @@ void DoomifyAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce:
                 if (ch == channels - 1) --glitchCounter;
             }
 
-            x = lowPass[ch].processSample(x);
+            x = lowPass[ch].processSample(0,x);
 
             // Gentle asymmetric bite gives a more amp-like edge.
             x = std::tanh(x * (1.0f + modeDrive * 3.0f));
